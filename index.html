@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>小白Fund Me DApp</title>
+    <!-- 引入Ethers.js（CDN方式，无需本地下载） -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.2.umd.min.js"></script>
+    <style>
+      /* 简单美化，避免页面太丑陋 */
+      .container {
+        margin: 20px;
+      }
+      button {
+        margin: 5px;
+        padding: 8px 15px;
+        cursor: pointer;
+      }
+      input {
+        padding: 8px;
+        margin: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Fund Me 去中心化应用</h1>
+      <!-- 1. 连接钱包 -->
+      <div>
+        <button id="connectWalletBtn">连接钱包</button>
+        <p>当前连接账户：<span id="accountDisplay">未连接</span></p>
+      </div>
+      <div>
+        <button id="getBalanceBtn">查询合约余额</button>
+        <p>合约余额：<span id="contractBalance">未查询</span></p>
+      </div>
+      <!-- 2. 给合约区域充值ETH区域 -->
+      <div>
+        <h3>给合约充值ETH</h3>
+        <input
+          type="number"
+          id="ethAmountInput"
+          placeholder="输入ETH数量（如0.1）"
+          step="0.01"
+        />
+        <button id="fundBtn">发起充值交易</button>
+      </div>
+      <!-- 3. 从合约提现区域（仅合约所有者） -->
+      <div>
+        <h3>从合约提现（仅合约所有者）</h3>
+        <button id="withdrawBtn">提现所有ETH</button>
+      </div>
+      <!-- 4. 交易状态提示区域 -->
+      <div style="margin-top: 20px; color: #666" id="txStatus">
+        等待操作 . . .
+      </div>
+    </div>
+
+    <!-- 引入自定义JS（必须加type=”module“启用ES6模块） -->
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
